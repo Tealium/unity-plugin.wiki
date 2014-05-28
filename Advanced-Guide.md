@@ -83,7 +83,7 @@ Add the *CoreTelephony.framework* and the *TealiumLibrary.framework*
 
 > CoreTelephony.framework can be found in this default menu
 
-> The TealiumLibrary.framework is available [here (Compact version)](TealiumLibrary-iOS.zip) or from [it's repo](https://github.com/tealium/ios-library), be sure to use the *TealiumCompact* version. 
+> The TealiumLibrary.framework is available from [it's repo](https://github.com/tealium/ios-library), be sure to use the *TealiumCompact* version. 
 
 The app is now set to run with the Tealium plugin!
 
