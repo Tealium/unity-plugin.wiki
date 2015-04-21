@@ -4,45 +4,11 @@ This page presumes you have already read through the [README.md](../blob/master/
 ![](images/warning_30.png) We have provided the ***tealiummobile-demo-dev*** account-profile-target for you to test against, as the library will self shut down in the event an invalid account-profile-target is used in its initialization. You will need to replace this with your own account-profile-target info before building your production app.
 
 ###Table of Contents###
-- [Init Options](#init-options)
 - [View Track Call](#view-track-call)
 - [Event Track Call](#event-track-call)
 - [Non-UI Autotracking](#non-ui-autotracking)
 - [Deploying to an iOS project](#deploying-to-an-ios-project)
 - [Deploying to an Android project](#deploying-to-an-android-project)
-
-
-###Init Options###
-
-Initialization of the plugin is done with the [Tealium.Config](Tealium-API.Config) object using the [Tealium.Initialize(string accountName, string profileName, string environmentName, Config configuration))[Tealium-API#void-initializestring-accountname-string-profilename-string-environmentname-config-config] overload. This object has four options in the form of Fields and Methods:
-
-* Suppressing Debug Logs
- * Field: [bool IsDebugLogSilent](tealium-api.config#bool-isdebuglogsilent) 
- * Method: [Config SilenceLogs(bool silence)](tealium-api.config#config-silencelogsbool-silence)
- * Default: true
-* Suppressing Error Logs 
- * Field: [bool IsErrorLogSilent](tealium-api.config#bool-iserrorlogsilent) 
- * Method: [Config SilenceErrors(bool silence)](tealium-api.config#config-silenceerrorsbool-silence)
- * Default: false
-* Suppressing LifeCycle events 
- * Field: [bool IsLifeCycleTrackingDisabled](tealium-api.config#bool-islifecycletrackingdisabled) 
- * Method: [Config DisableLifeCycleTracking(bool disable)](tealium-api.config#config-disablelifecycletrackingbool-disable)
- * Default: false
-* Disabling HTTPS
- * Field: [bool IsHTTPSDisabled](tealium-api.config#bool-ishttpsdisabled) 
- * Method: [Config DisableHTTPS(bool disable)](tealium-api.config#config-disablehttpsbool-disable)
- * Default: false
-
-Each method returns a reference to it's object instance, so calls can be conveniently chained, for example:
-
-```c#
-Tealium.Initialize("tealiummobile", "demo", "dev", 
-    new Tealium.Config()
-        .SilenceLogs(false)   // Debugging logs like out-bound
-                              //  calls will show up in the console. 
-        .DisableHTTPS(true)); // Configuration will be fetched using 
-                              //  an HTTP connection.
-``` 
 
 ###View Track Call###
 
@@ -89,4 +55,8 @@ The app is now set to run with the Tealium plugin!
 
 ###Deploying to an Android Project###
 
-Be default the app should run out of the box when deployed to Android. It should be noted that the Unity-generated AndroidManifest.xml file was copied into the ```Plugins/Android``` directory and the ```android.permission.ACCESS_NETWORK_STATE``` permission was added to it.  
+By default the app should run out of the box when deployed to Android. It should be noted that the Unity-generated AndroidManifest.xml file was copied into the ```Plugins/Android``` directory. The AndroidManifest was modified to add the ```android.permission.ACCESS_NETWORK_STATE``` permission, and a few meta-keys to configure the Tealium library.
+
+If the final application will support devices < API 14, all activities will need to natively call ```Tealium.onResume(this)``` and ```Tealium.onPause(this)``` in their activity's onResume and onPause methods respectively. 
+
+Unity requires ```.class``` files to be bundled in their Android plugins, so the ```tealium.unity-1.1.jar``` is provided; whose source is located in the same repo under ```Source/Android/```. This Eclipse project has a simple Dictionary class to ease communication between the platforms and a custom Application subclass to initialize the Tealium library, which is referenced by the copied AndroidManifest. 

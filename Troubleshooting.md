@@ -6,7 +6,6 @@ This page contains possible build-time and run-time errors, with recommended sol
 * Android
  * [Dalvik LOGCAT Messages](#dalvik-logcat-messages)
  * [Tealium is Uninitialized](#tealium-is-uninitialized)
- * [No Console Dispatches](#no-console-dispatches) (in LogCat)
 
 ## Unity Exception
 
@@ -46,11 +45,3 @@ errors in LogCat even though I've initialized Tealium, why am I getting these me
 **SOLUTION:**
 
 * Ensure ACCESS_NETWORK_STATE and INTERNET permissions are declared in the AndroidManifest.xml.
-
-## No Console Dispatches
-
-**PROBLEM:**
-Dispatches are not visible in the console log.
-
-**SOLUTION**
-Ensure [Tealium.Config.SilenceLogs(bool)](tealium-API.Config#config-silencelogsbool-silence) was called with the false argument. 
