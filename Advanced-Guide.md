@@ -35,21 +35,16 @@ Also includes automatic triggering of app launch, wake (from background), and sl
 
 ###Deploying to an iOS Project###
 
-The iOS portion of the plugin requires additional frameworks to run. In order to deploy to iOS with Tealium, we'll need to create an iOS project and explicitly add the frameworks then. 
+The iOS portion of the plugin requires an additional linker flag to be set in the exported Xcode project.  To do this you have two options.
 
-> File &gt; Build Settings... 
+#####1. Using Unity 5.x or higher#####
 
-> Build &gt; (type in project name) &gt; Save
+Using Unity 5.x or higher, include the postprocesor helper class provided ( ```Editor/TealiumBuildProcessor.cs``` ) in your project's ```Assets/Editor``` directory.  If the directory doesn't exist yet, just copy the ```Editor``` directory to your project's ```Assets``` directory.
+This script will run automatically after an iOS build and edit the exported project file setting the linker flag for you.
 
-Add the *CoreTelephony.framework* and the *TealiumLibrary.framework*
+#####2. Using Unity 4.5.x - 4.6.x#####
 
-> Click on the project file in the left pane
-
-> Build Phases &gt; Link Binary With Libraries &gt; +
-
-> CoreTelephony.framework can be found in this default menu
-
-> The TealiumLibrary.framework is available from [it's repo](https://github.com/tealium/ios-library), be sure to use the *TealiumCompact* version. 
+Manually add the ```-ObjC``` linker flag to your exported Xcode project's ```Build Settings``` under the subsection ```Other Linker Flags```. 
 
 The app is now set to run with the Tealium plugin!
 
