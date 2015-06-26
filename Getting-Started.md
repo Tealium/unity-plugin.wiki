@@ -22,7 +22,7 @@ This guide presumes you have already created a [Unity app using it's development
 ####1. Clone/Copy Library####
 onto your dev machine by clicking on the *Clone to Desktop* or *Download ZIP* buttons on the main repo page.
 
-![](../../wiki/images/generic_githubclone.png)
+![](images/generic_githubclone.png)
 
 ####2. Add To Project 
 
@@ -36,7 +36,7 @@ OR
 
 
 
-![](../../wiki/images/copy.png)
+![](images/copy.png)
 
 2c. Depending which language you are using, copy one of the following into your *Assets* directory.
 
@@ -54,7 +54,7 @@ Your app is now ready to run. The module will mock tracking behavior in the Unit
 
 Congratulations! You have successfully implemented the Tealium Plugin into your project. The following should be visible in the console: 
 
-![](../../wiki/images/logs.png)
+![](images/logs.png)
 
 ### What Next ###
 
@@ -72,13 +72,13 @@ Either of the above solutions will result in a functioning Tealium library.  How
 #define TEALIUM_ENVIRONMENT_NAME @"dev"
 ```
 
-For more information please see the [Advanced Guide](../../wiki/Advanced-Guide#deploying-to-an-ios-project).
+For more information please see the [Advanced Guide](Advanced-Guide#deploying-to-an-ios-project).
 
 #### Android ####
 
 The plugin will run without any complications out of the box with default configuration. However; it is necessary to update the project's Tealium *account-profile-environment* and can be done so in the plugin's custom AndroidManifest.xml file. 
 
-The [Advanced Guide](../../wiki/Advanced-Guide#deploying-to-an-android-project) has  detailed instructions on the Android implementation. 
+The [Advanced Guide](Advanced-Guide#deploying-to-an-android-project) has  detailed instructions on the Android implementation. 
 
 #### Dispatch Verification
 The two recommended methods for dispatch verification are:
@@ -88,7 +88,7 @@ The two recommended methods for dispatch verification are:
 
 AudienceStream live events provides real time visualization of dispatched data if the Tealium DataCloud Tag has been added the same TIQ account-profile used to init the library:
 
-![](../../wiki/images/EventStore.png)
+![](images/EventStore.png)
 
 An analytic vendor with real time processing, such as [Google Analytics](http://www.google.com/analytics/), can also be used to verify dispatches if the data sources have been properly mapped to the target vendors' variables. 
 
